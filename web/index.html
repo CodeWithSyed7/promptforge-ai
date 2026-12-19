@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromptForge — Prompt Manager</title>
+<meta name="description" content="PromptForge is a simple prompt manager by Syed Eman (CodeWithSyed786). Save, search, copy and edit your AI prompts in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Prompt<span>Forge</span></h1>
+  <p>Save, search and reuse your best AI prompts — right in your browser.</p>
+</header>
+
+<main class="wrap">
+  <!-- Add / edit form -->
+  <section class="card">
+    <h2 id="formTitle">Add a prompt</h2>
+    <form id="promptForm">
+      <label>Title
+        <input id="titleInput" type="text" placeholder="e.g. Website idea generator" required maxlength="120">
+      </label>
+      <label>Category
+        <input id="categoryInput" type="text" placeholder="e.g. Business, Coding, Study" maxlength="40">
+      </label>
+      <label>Prompt text
+        <textarea id="textInput" rows="4" placeholder="Write your prompt here..." required></textarea>
+      </label>
+      <div class="row">
+        <button type="submit" class="btn primary" id="saveBtn">Save prompt</button>
+        <button type="button" class="btn ghost hidden" id="cancelBtn">Cancel edit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Search + list -->
+  <section class="card">
+    <div class="row space">
+      <h2>Your prompts <span id="count" class="badge"></span></h2>
+      <input id="searchInput" type="search" placeholder="Search title, category or text...">
+    </div>
+    <div id="list"></div>
+    <p id="empty" class="muted hidden">No prompts found. Add your first prompt above.</p>
+  </section>
+
+  <p class="muted small">Prompts are saved in your own browser (localStorage) — no account, no server. Clearing browser data will remove them.</p>
+</main>
+
+<footer>Built by Syed Eman · CodeWithSyed786 · Emanflow Digital</footer>
+<script src="script.js"></script>
+</body>
+</html>

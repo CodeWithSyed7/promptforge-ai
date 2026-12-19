@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <rect width="1200" height="400" fill="#070b14"/>
+  <rect x="0" y="392" width="1200" height="8" fill="#1677ff"/>
+  <circle cx="1060" cy="70" r="150" fill="#0d2a52" opacity="0.7"/>
+  <circle cx="120" cy="350" r="110" fill="#0d2a52" opacity="0.5"/>
+  <text x="600" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="84" font-weight="bold" fill="#ffffff">Prompt<tspan fill="#258bff">Forge</tspan></text>
+  <text x="600" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#93a4c3">Save · Search · Copy your best AI prompts</text>
+  <text x="600" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#5f7ba8">by Syed Eman · CodeWithSyed786</text>
+</svg>

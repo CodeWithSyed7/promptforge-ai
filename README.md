@@ -1,45 +1,35 @@
-# PromptForge AI
+![PromptForge](cover.svg)
 
-PromptForge is a mobile-first AI prompt engineering studio. This repository contains the Express API, a compiled React web-app bundle, and selected reusable React UI components.
+# PromptForge
 
-## Repository layout
+A simple **prompt manager** by Syed Eman ([CodeWithSyed786](https://github.com/CodeWithSyed7)) — save your best AI prompts with a title and category, then search, copy, edit or delete them whenever you need them.
 
-- `promptforge-backend/`: Express API and Gemini integration.
-- `promptforge-backend/public/`: compiled web build served by the API on the same origin.
-- `app/src/components/ui/`: the six reusable UI component files supplied for this update.
-- `PROJECT_AUDIT.md`: source/build and release-readiness audit.
+## ✅ Working version (use this)
 
-## Run locally
+The working version lives in the [`web/`](web/) folder. It is plain HTML, CSS and JavaScript — no build step, no server, no account.
 
-Requires Node.js 20 or newer.
+**To run it:** download/clone this repo and open `web/index.html` in your browser. That's it.
 
-```bash
-cd promptforge-backend
-npm install
-cp .env.example .env
-# Set GEMINI_API_KEY in .env
-npm run dev
-```
+Features:
 
-Open http://localhost:5000. API health: http://localhost:5000/health.
+- Add prompts with title + category + prompt text
+- Search by title, category or text
+- One-click **Copy**, plus **Edit** and **Delete**
+- Saved in your own browser (`localStorage`), so your prompts stay after refresh
+- Comes with 3 sample prompts, clearly labelled "Sample", so you can see how it works — delete them anytime
 
-The compiled client uses same-origin `/api` routes. Keep the UI and API on the same origin unless you rebuild/configure the API base URL and CORS.
+Files: [`web/index.html`](web/index.html) · [`web/style.css`](web/style.css) · [`web/script.js`](web/script.js)
 
-## Environment
+## ⚠️ Old experimental code (not working — kept for reference)
 
-- `GEMINI_API_KEY`: server-side Gemini API key; never expose it in browser code.
-- `GEMINI_MODEL`: optional model override; defaults to `gemini-2.5-flash`.
-- `FIREBASE_PROJECT_ID` and `FIREBASE_SERVICE_ACCOUNT_JSON`: production Firebase Admin credentials.
-- `ALLOW_DEMO_AUTH=true`: local development only, with `NODE_ENV=development`.
+The rest of this repository (`App.css`, `apiService.ts`, `index.ts`, `app/`, `promptforge-backend/`, icons and build files in the root) is an earlier experimental attempt. **It does not currently run properly** — there is no root `package.json`, and the files were uploaded as a loose dump rather than a complete project. It is kept only for reference/history and is **not** deleted, but please don't rely on it. Use the `web/` version above.
 
-## Release limitations
+Honest status: PromptForge today is a small, working, browser-based prompt manager — not a full AI platform. It may grow later; for now it does one job properly.
 
-The supplied files did not include the complete editable React/Vite application source. The six TSX files are reusable components, not a complete source tree. The UI is currently supplied as a compiled bundle.
+## Tech
 
-The compiled UI sends a demo `x-user-id` header, while production backend middleware requires a verified Firebase ID token. Production AI/history/settings requests therefore need Firebase client authentication integrated into the frontend and a rebuilt bundle.
+HTML · CSS · JavaScript · localStorage
 
-The backend currently stores history/settings/usage in local JSON files. Replace this with Firestore or another managed database before multi-instance/serverless production.
+## Author
 
-## PWA
-
-The web build includes a web manifest, the existing 192px/512px icons, and a service worker for app-shell caching. Installability requires HTTPS (or localhost).
+Syed Eman — CodeWithSyed786 · Emanflow Digital

@@ -31,3 +31,8 @@ input:focus,textarea:focus{outline:2px solid var(--blue)}
 .muted{color:var(--muted)} .small{font-size:13px;text-align:center}
 footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
 @media(max-width:560px){.hero h1{font-size:34px}.space input{width:100%}}
+
+/* Accessibility polish: visible focus, 44px targets, reduced motion */
+:focus-visible{outline:3px solid #7db9ff;outline-offset:3px}
+button,select,input,textarea,a.card,.btn{min-height:44px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
